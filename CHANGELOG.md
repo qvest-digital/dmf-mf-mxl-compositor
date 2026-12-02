@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-rc.28](https://github.com/qvest-digital/dmf-mf-mxl-compositor/compare/v1.0.0-rc.27...v1.0.0-rc.28) (2026-12-02)
+
+
+### Bug Fixes
+
+* **nvnmos:** link zlib 1.4 into libnvnmos ([#63](https://github.com/qvest-digital/dmf-mf-mxl-compositor/issues/63)) ([0b7626c](https://github.com/qvest-digital/dmf-mf-mxl-compositor/commit/0b7626c50e65e3d5523bc347fe57dcce7aa3181a))
+
 ## [1.0.0-rc.27](https://github.com/qvest-digital/dmf-mf-mxl-compositor/compare/v1.0.0-rc.26...v1.0.0-rc.27) (2026-11-24)
 
 
