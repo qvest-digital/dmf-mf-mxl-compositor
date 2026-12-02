@@ -24,7 +24,7 @@ ARG GO_MXL_TAG=1.1.0-rc.18
 # digits of
 #   find docker/nvnmos -type f | LC_ALL=C sort | xargs sha256sum | sha256sum
 ARG NVNMOS_REF=36fb7db9b5616a26f77164de735c15171e01aaed
-ARG NVNMOS_BUILD=da92b698
+ARG NVNMOS_BUILD=4bc4e528
 ARG NVNMOS_IMAGE=ghcr.io/qvest-digital/dmf-mf-mxl-compositor/nvnmos:${NVNMOS_REF}-${NVNMOS_BUILD}
 
 # libmxl-monitoring counts what every tile reads and renders it for /metrics;

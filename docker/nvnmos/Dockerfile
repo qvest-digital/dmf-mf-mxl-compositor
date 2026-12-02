@@ -44,6 +44,15 @@ RUN test -n "${NVNMOS_REF}" \
  && git clone https://github.com/NVIDIA/nvnmos.git /nvnmos \
  && git -C /nvnmos checkout --quiet "${NVNMOS_REF}"
 WORKDIR /nvnmos
+# The lock pins zlib 1.3.2, which carries CVE-2026-85091, fixed in 1.4. zlib
+# comes in only through version ranges of other packages, so a newer entry in
+# the lock is the one they resolve to. Drop this once NVNMOS_REF moves to a
+# conan.lock that pins zlib 1.4 or later itself.
+RUN conan lock add \
+        --requires=zlib/1.4 \
+        --build-requires=zlib/1.4 \
+        --lockfile=src/conan.lock \
+        --lockfile-out=src/conan.lock
 RUN conan install src \
         --settings:all build_type=Release \
         --build=missing \
