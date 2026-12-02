@@ -46,11 +46,15 @@ RUN test -n "${NVNMOS_REF}" \
 WORKDIR /nvnmos
 # The lock pins zlib 1.3.2, which carries CVE-2026-85091, fixed in 1.4. zlib
 # comes in only through version ranges of other packages, so a newer entry in
-# the lock is the one they resolve to. Drop this once NVNMOS_REF moves to a
-# conan.lock that pins zlib 1.4 or later itself.
+# the lock is the one they resolve to, at a fixed recipe revision like every
+# other entry. A range that excludes 1.4 would fall back to 1.3.2 silently, so
+# the install fails on any zlib below ZLIB_MIN in the resolved graph. Drop the
+# lock entry once NVNMOS_REF moves to a conan.lock that pins zlib 1.4 or later
+# itself.
+ARG ZLIB_MIN=1.4
 RUN conan lock add \
-        --requires=zlib/1.4 \
-        --build-requires=zlib/1.4 \
+        --requires=zlib/1.4#f51abf05ab684e2283b6d4c1243b624f \
+        --build-requires=zlib/1.4#f51abf05ab684e2283b6d4c1243b624f \
         --lockfile=src/conan.lock \
         --lockfile-out=src/conan.lock
 RUN conan install src \
@@ -59,7 +63,11 @@ RUN conan install src \
         --output-folder=src/conan \
         --lockfile=src/conan.lock \
         -o '*:shared=False' \
-        --format=json > /tmp/conan-graph.json
+        --format=json > /tmp/conan-graph.json \
+ && for v in $(jq -r '.graph.nodes[].ref // empty | select(startswith("zlib/")) | sub("^zlib/"; "") | sub("#.*"; "")' /tmp/conan-graph.json); do \
+        printf '%s\n' "${ZLIB_MIN}" "$v" | sort -V -C \
+            || { echo "zlib $v is below ${ZLIB_MIN}" >&2; exit 1; }; \
+    done
 COPY patches /patches
 COPY sbom.sh /tmp/sbom.sh
 RUN for p in /patches/*.patch; do git apply --verbose "$p"; done \
