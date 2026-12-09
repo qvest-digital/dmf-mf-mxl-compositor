@@ -103,9 +103,10 @@ ENV DEBIAN_FRONTEND=noninteractive
 # Pipeline plugins: compositor (good), x264enc (ugly), mpegtsmux (bad),
 # rtspclientsink (bad / rs-rtsp). libav for hardened muxer support.
 # Upgraded first, so the packages of the runtime image are as current as the
-# ones installed here, krb5 among them through libcurl. The build cache keeps
-# this layer as it was first built, so Debian's fixes arrive whenever the
-# layer is rebuilt, not on every build.
+# ones installed here, krb5 among them through libcurl. PKG_REFRESH changes
+# daily, so the build cache serves this layer for at most a day before
+# Debian security fixes land in it.
+ARG PKG_REFRESH
 RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends \
         gstreamer1.0-plugins-base \
         gstreamer1.0-plugins-good \
