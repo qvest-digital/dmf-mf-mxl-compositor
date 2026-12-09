@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.0.0-rc.28](https://github.com/qvest-digital/dmf-mf-mxl-compositor/compare/v1.0.0-rc.27...v1.0.0-rc.28) (2026-12-09)
+
+
+### Bug Fixes
+
+* **image:** run on go-mxl 1.1.0-rc.20 ([78af11e](https://github.com/qvest-digital/dmf-mf-mxl-compositor/commit/78af11ed73d2304384340e0c9b586a80e4ce89de))
+* **nvnmos:** link zlib 1.4 into libnvnmos ([#63](https://github.com/qvest-digital/dmf-mf-mxl-compositor/issues/63)) ([0b7626c](https://github.com/qvest-digital/dmf-mf-mxl-compositor/commit/0b7626c50e65e3d5523bc347fe57dcce7aa3181a))
+
+
+### Build System
+
+* **image:** refresh the runtime packages once a day ([78af11e](https://github.com/qvest-digital/dmf-mf-mxl-compositor/commit/78af11ed73d2304384340e0c9b586a80e4ce89de))
+
+
+### Continuous Integration
+
+* release with the DMF Access app token ([#65](https://github.com/qvest-digital/dmf-mf-mxl-compositor/issues/65)) ([cd58468](https://github.com/qvest-digital/dmf-mf-mxl-compositor/commit/cd58468dbbdd024c421356717dc45e0beb3023aa))
+
 ## [1.0.0-rc.27](https://github.com/qvest-digital/dmf-mf-mxl-compositor/compare/v1.0.0-rc.26...v1.0.0-rc.27) (2026-11-24)
 
 
