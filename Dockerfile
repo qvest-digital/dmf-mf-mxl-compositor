@@ -24,7 +24,7 @@ ARG GO_MXL_TAG=1.1.0-rc.18
 # digits of
 #   find docker/nvnmos -type f | LC_ALL=C sort | xargs sha256sum | sha256sum
 ARG NVNMOS_REF=36fb7db9b5616a26f77164de735c15171e01aaed
-ARG NVNMOS_BUILD=794c85ad
+ARG NVNMOS_BUILD=82c53cd1
 ARG NVNMOS_IMAGE=ghcr.io/qvest-digital/dmf-mf-mxl-compositor/nvnmos:${NVNMOS_REF}-${NVNMOS_BUILD}
 
 # libmxl-monitoring counts what every tile reads and renders it for /metrics;
@@ -119,7 +119,12 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
 COPY --from=build /opt/mxl-compositor/bin/mxl-multi-compositor /usr/bin/
 COPY --from=nvnmos /opt/nvnmos/lib/libnvnmos.so /usr/lib/x86_64-linux-gnu/
 COPY --from=nvnmos /opt/nvnmos/share/sbom/ /opt/nvnmos/share/sbom/
+COPY --from=nvnmos /opt/nvnmos/share/licenses/ /opt/nvnmos/share/licenses/
 COPY --from=build /opt/mxl-compositor/share/sbom/ /opt/mxl-compositor/share/sbom/
+# Compiled into mxl-multi-compositor, so their notices travel with it.
+COPY --from=build /src/libmxl-monitoring/LICENSE /usr/share/licenses/libmxl-monitoring/LICENSE
+COPY --from=build /opt/vcpkg/x64-linux/share/picojson/copyright /usr/share/licenses/picojson/copyright
+COPY --from=build /usr/share/doc/nlohmann-json3-dev/copyright /usr/share/licenses/nlohmann-json/copyright
 
 WORKDIR /home/mxl
 ENTRYPOINT ["/usr/bin/mxl-multi-compositor"]

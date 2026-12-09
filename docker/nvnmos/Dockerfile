@@ -10,6 +10,8 @@
 # under share/sbom/, the CycloneDX record of what went into it: NvNmos with
 # its patches and every package of the conan graph. No package manager on a
 # consuming image knows them, so an image SBOM lists them only from there.
+# Their licence texts, which binary copies have to carry, are under
+# share/licenses/, with the source of the statically linked LGPL avahi.
 #
 # Debian trixie, the release the go-mxl runtime image is based on, so the
 # library resolves against the same libc and libstdc++ it runs with.
@@ -69,7 +71,7 @@ RUN conan install src \
             || { echo "zlib $v is below ${ZLIB_MIN}" >&2; exit 1; }; \
     done
 COPY patches /patches
-COPY sbom.sh /tmp/sbom.sh
+COPY sbom.sh licenses.sh /tmp/
 RUN for p in /patches/*.patch; do git apply --verbose "$p"; done \
  && cmake -B build \
         -DCMAKE_TOOLCHAIN_FILE=conan/conan_toolchain.cmake \
@@ -79,9 +81,9 @@ RUN for p in /patches/*.patch; do git apply --verbose "$p"; done \
         src \
  && cmake --build build --parallel \
  && cmake --install build --prefix /opt/nvnmos \
- && cp LICENSE /opt/nvnmos/LICENSE \
  && sh /tmp/sbom.sh git /opt/nvnmos/share/sbom/nvnmos.cdx.json nvnmos /nvnmos /patches/*.patch \
- && sh /tmp/sbom.sh conan /opt/nvnmos/share/sbom/nvnmos.cdx.json /tmp/conan-graph.json
+ && sh /tmp/sbom.sh conan /opt/nvnmos/share/sbom/nvnmos.cdx.json /tmp/conan-graph.json \
+ && sh /tmp/licenses.sh /opt/nvnmos/share/licenses /tmp/conan-graph.json /nvnmos
 
 FROM scratch
 COPY --from=build /opt/nvnmos /opt/nvnmos
