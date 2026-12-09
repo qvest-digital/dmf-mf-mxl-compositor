@@ -12,11 +12,24 @@ jobs:
   release-please:
     runs-on: ubuntu-latest
     steps:
-      # The PAT matters: a release published with the default GITHUB_TOKEN
+      # An installation token of the DMF Access GitHub App, valid for this
+      # run and this repository only. Issues write covers the labels
+      # release-please puts on its pull request.
+      - name: Get app token
+        id: token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.DMF_ACCESS_CLIENT_ID }}
+          private-key: ${{ secrets.DMF_ACCESS_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
+
+      # The app token matters: a release published with the default GITHUB_TOKEN
       # starts no further workflow, so build.yml would never see the release
       # event and no version-tagged image would be pushed.
       - uses: googleapis/release-please-action@v5
         with:
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          token: ${{ steps.token.outputs.token }}
           config-file: .github/release-please-config.json
           manifest-file: .github/release-please-manifest.json

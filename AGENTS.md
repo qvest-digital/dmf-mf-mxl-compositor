@@ -90,8 +90,10 @@ No `Co-Authored-By` trailers. No checklists or "Summary" sections.
 
 release-please, manifest mode, one package for the repository, `1.0.0-rc.N`
 prereleases tagged `vX.Y.Z`. Publishing the release triggers the image build.
-`RELEASE_PLEASE_TOKEN` is load-bearing: a release published with the default
-`GITHUB_TOKEN` starts no further workflow and no version-tagged image appears.
+release-please runs with a DMF Access app token (`DMF_ACCESS_CLIENT_ID`
+variable, `DMF_ACCESS_PRIVATE_KEY` secret), and that is load-bearing: a
+release published with the default `GITHUB_TOKEN` starts no further workflow
+and no version-tagged image appears.
 
 ## Before finishing
 
