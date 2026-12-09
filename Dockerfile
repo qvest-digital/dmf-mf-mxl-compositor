@@ -11,7 +11,7 @@
 # until it loads the same library; compare the library of the old and new
 # runtime image before accepting one.
 # renovate: datasource=docker depName=ghcr.io/qvest-digital/go-mxl-builder
-ARG GO_MXL_TAG=1.1.0-rc.18
+ARG GO_MXL_TAG=1.1.0-rc.20
 
 # NvNmos, NVIDIA's C API over nmos-cpp, provides the NMOS Node: IS-04
 # registration, the IS-05 Connection API and BCP-007-03's MXL transport. It is
