@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0-rc.29](https://github.com/qvest-digital/dmf-mf-mxl-compositor/compare/v1.0.0-rc.28...v1.0.0-rc.29) (2026-12-10)
+
+
+### Bug Fixes
+
+* **image:** ship license texts of statically linked components ([#67](https://github.com/qvest-digital/dmf-mf-mxl-compositor/issues/67)) ([6ec8489](https://github.com/qvest-digital/dmf-mf-mxl-compositor/commit/6ec848997776d7c843f16c3185f58452a7454c06))
+
 ## [1.0.0-rc.28](https://github.com/qvest-digital/dmf-mf-mxl-compositor/compare/v1.0.0-rc.27...v1.0.0-rc.28) (2026-12-09)
 
 
