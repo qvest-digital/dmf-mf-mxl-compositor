@@ -100,8 +100,9 @@ FROM ghcr.io/qvest-digital/go-mxl-runtime:${GO_MXL_TAG}
 
 USER 0:0
 ENV DEBIAN_FRONTEND=noninteractive
-# Pipeline plugins: compositor (good), x264enc (ugly), mpegtsmux (bad),
-# rtspclientsink (bad / rs-rtsp). libav for hardened muxer support.
+# Pipeline plugins: appsrc, compositor, videoconvert and videoscale (base),
+# x264enc (ugly), h264parse (bad), rtspclientsink (rtsp) with the RTP payloader
+# and rtpbin it links (good).
 # Upgraded first, so the packages of the runtime image are as current as the
 # ones installed here, krb5 among them through libcurl. PKG_REFRESH changes
 # daily, so the build cache serves this layer for at most a day before
@@ -112,7 +113,6 @@ RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-reco
         gstreamer1.0-plugins-good \
         gstreamer1.0-plugins-bad \
         gstreamer1.0-plugins-ugly \
-        gstreamer1.0-libav \
         gstreamer1.0-rtsp \
         libcurl4t64 \
     && rm -rf /var/lib/apt/lists/*
