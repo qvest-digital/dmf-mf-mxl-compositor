@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.0.0-rc.30](https://github.com/qvest-digital/dmf-mf-mxl-compositor/compare/v1.0.0-rc.29...v1.0.0-rc.30) (2026-12-11)
+
+
+### Bug Fixes
+
+* **image:** drop the unused gstreamer1.0-libav ([647b752](https://github.com/qvest-digital/dmf-mf-mxl-compositor/commit/647b752a41e42d0ae580dea3e1c6b3d2a2dc519c))
+* **image:** run on go-mxl 1.1.0-rc.21 ([647b752](https://github.com/qvest-digital/dmf-mf-mxl-compositor/commit/647b752a41e42d0ae580dea3e1c6b3d2a2dc519c))
+
 ## [1.0.0-rc.29](https://github.com/qvest-digital/dmf-mf-mxl-compositor/compare/v1.0.0-rc.28...v1.0.0-rc.29) (2026-12-10)
 
 
