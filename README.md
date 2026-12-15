@@ -232,3 +232,18 @@ producing a `1.0.0-rc.N` prerelease series tagged `vX.Y.Z`. Publishing a
 release triggers the image build, which tags the image with the version minus
 the leading `v`. Every push to `main` also publishes a short-sha tag and
 `latest`.
+
+## License
+
+The sources in this repository are licensed under the
+[Apache License 2.0](LICENSE).
+
+The image encodes with GStreamer's `x264enc` from `gstreamer1.0-plugins-ugly`,
+which loads [x264](https://www.videolan.org/developers/x264.html) (`libx264`).
+x264 is licensed under the
+[GNU GPL, version 2 or later](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
+The image installs it from the Debian trixie package `x264`, whose source can
+be downloaded from [Debian](https://packages.debian.org/source/trixie/x264)
+and from the [x264 project](https://code.videolan.org/videolan/x264). In the
+image, its copyright notice is `/usr/share/doc/libx264-164/copyright` and the
+GPL text is `/usr/share/common-licenses/GPL-2`.
